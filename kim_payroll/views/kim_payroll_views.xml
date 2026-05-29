@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- Salary Component views -->
+    <record id="view_kim_salary_component_form" model="ir.ui.view">
+        <field name="name">kim.salary.component.form</field>
+        <field name="model">kim.salary.component</field>
+        <field name="arch" type="xml">
+            <form string="Salary Component">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="e.g. Basic Salary"/></h1>
+                    </div>
+                    <group>
+                        <group string="Basic Configuration">
+                            <field name="code"/>
+                            <field name="component_type"/>
+                            <field name="calc_type"/>
+                            <field name="calc_value" invisible="calc_type == 'slab'"/>
+                        </group>
+                        <group string="Limits &amp; Sort">
+                            <field name="sort_order"/>
+                            <field name="show_on_payslip"/>
+                            <field name="is_active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Advanced Rules">
+                            <group>
+                                <group string="Thresholds">
+                                    <field name="cap_amount" invisible="calc_type not in ['percentage_of_basic', 'percentage_of_gross']"/>
+                                    <field name="apply_if_gross_below"/>
+                                    <field name="apply_if_gross_above"/>
+                                </group>
+                            </group>
+                            <group string="Slabs Configurations" invisible="calc_type != 'slab'">
+                                <field name="slabs_json" widget="ace" options="{'mode': 'json'}"/>
+                                <span class="text-muted">Enter a valid JSON list representing slabs. Min and Max define the Gross earnings bracket, and Value is the absolute deduction. Set "max" to null for the final bracket.</span>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kim_salary_component_tree" model="ir.ui.view">
+        <field name="name">kim.salary.component.tree</field>
+        <field name="model">kim.salary.component</field>
+        <field name="arch" type="xml">
+            <list string="Salary Components">
+                <field name="sort_order" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="component_type"/>
+                <field name="calc_type"/>
+                <field name="calc_value"/>
+                <field name="show_on_payslip"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kim_salary_component" model="ir.actions.act_window">
+        <field name="name">Salary Components</field>
+        <field name="res_model">kim.salary.component</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Salary Template views -->
+    <record id="view_kim_salary_template_form" model="ir.ui.view">
+        <field name="name">kim.salary.template.form</field>
+        <field name="model">kim.salary.template</field>
+        <field name="arch" type="xml">
+            <form string="Salary Template">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="e.g. Executive Staff Salary Structure"/></h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Internal notes..."/>
+                    </group>
+                    <notebook>
+                        <page string="Components Override">
+                            <field name="component_ids">
+                                <list editable="bottom">
+                                    <field name="component_id" options="{'no_create': True}"/>
+                                    <field name="code"/>
+                                    <field name="component_type"/>
+                                    <field name="calc_type"/>
+                                    <field name="override_value"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kim_salary_template_tree" model="ir.ui.view">
+        <field name="name">kim.salary.template.tree</field>
+        <field name="model">kim.salary.template</field>
+        <field name="arch" type="xml">
+            <list string="Salary Templates">
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kim_salary_template" model="ir.actions.act_window">
+        <field name="name">Salary Templates</field>
+        <field name="res_model">kim.salary.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Arrear views -->
+    <record id="view_kim_arrear_form" model="ir.ui.view">
+        <field name="name">kim.arrear.form</field>
+        <field name="model">kim.arrear</field>
+        <field name="arch" type="xml">
+            <form string="Arrear / Salary Held Record">
+                <sheet>
+                    <widget name="web_ribbon" title="Paid" bg_color="bg-success" invisible="status != 'paid'"/>
+                    <widget name="web_ribbon" title="Held" bg_color="bg-warning" invisible="status != 'held'"/>
+                    <group>
+                        <group string="Held Particulars">
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="amount_held"/>
+                            <field name="held_month"/>
+                            <field name="held_year"/>
+                        </group>
+                        <group string="Payout Particulars">
+                            <field name="status"/>
+                            <field name="paid_in_month" required="status == 'paid'" readonly="status == 'held'"/>
+                            <field name="paid_in_year" required="status == 'paid'" readonly="status == 'held'"/>
+                        </group>
+                    </group>
+                    <group string="Remarks">
+                        <field name="remarks"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kim_arrear_tree" model="ir.ui.view">
+        <field name="name">kim.arrear.tree</field>
+        <field name="model">kim.arrear</field>
+        <field name="arch" type="xml">
+            <list string="Arrears Records" decoration-success="status == 'paid'" decoration-warning="status == 'held'">
+                <field name="employee_id"/>
+                <field name="amount_held"/>
+                <field name="held_month"/>
+                <field name="held_year"/>
+                <field name="status" widget="badge"/>
+                <field name="paid_in_month"/>
+                <field name="paid_in_year"/>
+                <field name="remarks"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kim_arrear" model="ir.actions.act_window">
+        <field name="name">Arrear Adjustments</field>
+        <field name="res_model">kim.arrear</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Payslips views -->
+    <record id="view_kim_payroll_record_form" model="ir.ui.view">
+        <field name="name">kim.payroll.record.form</field>
+        <field name="model">kim.payroll.record</field>
+        <field name="arch" type="xml">
+            <form string="Employee Payslip Card">
+                <header>
+                    <button name="compute_payroll_sheet" string="Compute Sheet" type="object" class="btn-primary" invisible="status == 'finalized'"/>
+                    <button name="button_finalize" string="Finalize Payslip" type="object" class="btn-success" invisible="status == 'finalized'" confirm="Are you sure you want to finalize this payslip? This will freeze all calculations."/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,finalized"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Finalized" bg_color="bg-success" invisible="status != 'finalized'"/>
+                    <div class="oe_title">
+                        <label for="employee_id" class="oe_edit_only"/>
+                        <h1><field name="employee_id" options="{'no_create': True}" readonly="status == 'finalized'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="month" readonly="status == 'finalized'"/>
+                            <field name="year" readonly="status == 'finalized'"/>
+                            <field name="finalized_at" invisible="status != 'finalized'"/>
+                        </group>
+                        <group string="Configurations Rules">
+                            <field name="salary_calculation_method" readonly="status == 'finalized'"/>
+                            <field name="lop_calculation_base" readonly="status == 'finalized'"/>
+                            <field name="lop_denominator_basis" readonly="status == 'finalized'"/>
+                            <field name="enable_sandwich_highlight" readonly="status == 'finalized'"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Tab 1: Attendance Verification -->
+                        <page string="Attendance Metrics Verification">
+                            <div class="alert alert-info" role="alert">
+                                Statistics parsed from custom KIM Attendance registry and Leaves.
+                            </div>
+                            <group>
+                                <group string="Working Days Summary">
+                                    <field name="working_days"/>
+                                    <field name="present_days"/>
+                                    <field name="on_duty_days"/>
+                                </group>
+                                <group string="Deductions Statistics">
+                                    <field name="absent_days"/>
+                                    <field name="leave_days"/>
+                                    <field name="lop_days" class="text-danger font-weight-bold"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 2: Financial Summary -->
+                        <page string="Salary Summary">
+                            <group>
+                                <group string="Earnings Summaries">
+                                    <field name="basic_salary" string="CTC Base Salary"/>
+                                    <field name="arrears_paid" string="Arrears Additions"/>
+                                    <field name="total_earnings" class="text-success font-weight-bold"/>
+                                </group>
+                                <group string="Deductions Summaries">
+                                    <field name="arrears_held" string="Arrears Deductions"/>
+                                    <field name="total_deductions" class="text-danger font-weight-bold"/>
+                                    <field name="net_salary" class="text-primary font-weight-bold" style="font-size: 1.2rem;"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 3: Calculations Breakdown JSON -->
+                        <page string="Components Breakdown">
+                            <span class="text-muted">Generate sheet first to display details. Print PDF payslip statement for dynamic rendering.</span>
+                            <field name="components_breakdown" invisible="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kim_payroll_record_tree" model="ir.ui.view">
+        <field name="name">kim.payroll.record.tree</field>
+        <field name="model">kim.payroll.record</field>
+        <field name="arch" type="xml">
+            <list string="Employee Payslips" decoration-success="status == 'finalized'" decoration-warning="status == 'draft'">
+                <field name="employee_id"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="working_days"/>
+                <field name="lop_days"/>
+                <field name="total_earnings"/>
+                <field name="total_deductions"/>
+                <field name="net_salary"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kim_payroll_record" model="ir.actions.act_window">
+        <field name="name">Employee Payslips</field>
+        <field name="res_model">kim.payroll.record</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ─────────────────────────────────────────────
+         STANDALONE KIM-PAYROLL NAVIGATION MENUS
+         ───────────────────────────────────────────── -->
+    <!-- Root Menu -->
+    <menuitem id="menu_kim_payroll_root" 
+              name="KIM-Payroll" 
+              sequence="10"
+              web_icon="kim_payroll,static/description/icon.png"/>
+
+    <!-- Section 1: Employees Directory -->
+    <menuitem id="menu_kim_employees_section" 
+              name="Directory &amp; Shifts" 
+              parent="menu_kim_payroll_root" 
+              sequence="10"/>
+
+    <menuitem id="menu_kim_employee_act" 
+              name="Employees Master" 
+              parent="menu_kim_employees_section" 
+              action="action_kim_employee" 
+              sequence="10"/>
+
+    <menuitem id="menu_kim_department_act" 
+              name="Departments" 
+              parent="menu_kim_employees_section" 
+              action="action_kim_department" 
+              sequence="20"/>
+
+    <menuitem id="menu_kim_shift_act" 
+              name="Shift Schedules" 
+              parent="menu_kim_employees_section" 
+              action="action_kim_shift" 
+              sequence="30"/>
+
+    <!-- Section 2: Attendance Registry -->
+    <menuitem id="menu_kim_attendance_section" 
+              name="Attendance logs" 
+              parent="menu_kim_payroll_root" 
+              sequence="20"/>
+
+    <menuitem id="menu_kim_attendance_act" 
+              name="Daily Check-Ins" 
+              parent="menu_kim_attendance_section" 
+              action="action_kim_attendance" 
+              sequence="10"/>
+
+    <menuitem id="menu_kim_holiday_act" 
+              name="Holiday Calendar" 
+              parent="menu_kim_attendance_section" 
+              action="action_kim_holiday" 
+              sequence="20"/>
+
+    <!-- Section 3: Leave Registry -->
+    <menuitem id="menu_kim_leave_section" 
+              name="Leave Registry" 
+              parent="menu_kim_payroll_root" 
+              sequence="30"/>
+
+    <menuitem id="menu_kim_leave_act" 
+              name="Leave Requests" 
+              parent="menu_kim_leave_section" 
+              action="action_kim_leave" 
+              sequence="10"/>
+
+    <menuitem id="menu_kim_leave_type_act" 
+              name="Leave Types" 
+              parent="menu_kim_leave_section" 
+              action="action_kim_leave_type" 
+              sequence="20"/>
+
+    <!-- Section 4: Payslips & Arrears -->
+    <menuitem id="menu_kim_payslip_section" 
+              name="Payroll Center" 
+              parent="menu_kim_payroll_root" 
+              sequence="40"/>
+
+    <!-- Bulk Generate Wizard View -->
+    <record id="view_kim_payroll_bulk_generate_form" model="ir.ui.view">
+        <field name="name">kim.payroll.bulk.generate.form</field>
+        <field name="model">kim.payroll.bulk.generate</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Generate Payslips">
+                <sheet>
+                    <group>
+                        <group string="Period Selection">
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+                        <group string="Configurations Rules">
+                            <field name="salary_calculation_method"/>
+                            <field name="lop_calculation_base"/>
+                            <field name="lop_denominator_basis"/>
+                            <field name="enable_sandwich_highlight"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_bulk_generate" string="Generate Payslips" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bulk Generate Action -->
+    <record id="action_kim_payroll_bulk_generate" model="ir.actions.act_window">
+        <field name="name">Bulk Generate Payslips</field>
+        <field name="res_model">kim.payroll.bulk.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Bulk Generate Menuitem -->
+    <menuitem id="menu_kim_payroll_bulk_generate_act" 
+              name="Bulk Generate Payslips" 
+              parent="menu_kim_payslip_section" 
+              action="action_kim_payroll_bulk_generate" 
+              sequence="5"/>
+
+    <menuitem id="menu_kim_payroll_record_act" 
+              name="Generate Payslips" 
+              parent="menu_kim_payslip_section" 
+              action="action_kim_payroll_record" 
+              sequence="10"/>
+
+    <menuitem id="menu_kim_arrear_act" 
+              name="Arrears Records" 
+              parent="menu_kim_payslip_section" 
+              action="action_kim_arrear" 
+              sequence="20"/>
+
+    <menuitem id="menu_kim_salary_component_act" 
+              name="Salary Master Components" 
+              parent="menu_kim_payslip_section" 
+              action="action_kim_salary_component" 
+              sequence="30"/>
+
+    <menuitem id="menu_kim_salary_template_act" 
+              name="Salary Templates" 
+              parent="menu_kim_payslip_section" 
+              action="action_kim_salary_template" 
+              sequence="40"/>
+
+    </data>
+</odoo>

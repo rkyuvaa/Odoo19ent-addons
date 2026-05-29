@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- Inherit Odoo Employee Form View to add KIM Payroll Fields -->
+    <record id="view_employee_form_inherit_kim_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.kim.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="KIM-Payroll Settings">
+                    <group>
+                        <group string="Salary &amp; Shifts Particulars">
+                            <field name="employee_code"/>
+                            <field name="designation"/>
+                            <field name="shift_id" options="{'no_create': True}"/>
+                            <field name="salary_template_id" options="{'no_create': True}"/>
+                            <field name="salary_category"/>
+                            <field name="basic_salary"/>
+                        </group>
+                        <group string="Compliance &amp; Biometrics Details">
+                            <field name="uan"/>
+                            <field name="esi_number"/>
+                            <field name="biometric_id"/>
+                            <field name="enable_mobile_punch"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employees Directory Action (pointing to standard hr.employee) -->
+    <record id="action_kim_employee" model="ir.actions.act_window">
+        <field name="name">Employees Directory</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manage employee salary profiles, templates, and assigned shifts.
+            </p>
+        </field>
+    </record>
+
+    <!-- Departments Action (pointing to standard hr.department) -->
+    <record id="action_kim_department" model="ir.actions.act_window">
+        <field name="name">Departments</field>
+        <field name="res_model">hr.department</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create and manage employee departments.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Shift Form View -->
+    <record id="view_kim_shift_form" model="ir.ui.view">
+        <field name="name">kim.shift.form</field>
+        <field name="model">kim.shift</field>
+        <field name="arch" type="xml">
+            <form string="Shift Details">
+                <sheet>
+                    <group>
+                        <group string="Shift Timing">
+                            <field name="name"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="working_days"/>
+                        </group>
+                        <group string="Grace &amp; Hours Criteria">
+                            <field name="grace_minutes"/>
+                            <field name="half_day_hours"/>
+                            <field name="half_day_late_minutes"/>
+                            <field name="half_day_early_minutes"/>
+                            <field name="is_active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Shift Tree View -->
+    <record id="view_kim_shift_list" model="ir.ui.view">
+        <field name="name">kim.shift.list</field>
+        <field name="model">kim.shift</field>
+        <field name="arch" type="xml">
+            <list string="Shift Configurations">
+                <field name="name"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="working_days"/>
+                <field name="grace_minutes"/>
+                <field name="half_day_hours"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Shift Action -->
+    <record id="action_kim_shift" model="ir.actions.act_window">
+        <field name="name">Shifts Configurations</field>
+        <field name="res_model">kim.shift</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define work schedules and shifts.
+            </p>
+        </field>
+    </record>
+    </data>
+</odoo>

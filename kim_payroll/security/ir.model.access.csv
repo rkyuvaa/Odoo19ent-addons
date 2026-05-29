@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kim_shift,access_kim_shift,model_kim_shift,,1,1,1,1
+access_kim_holiday,access_kim_holiday,model_kim_holiday,,1,1,1,1
+access_kim_leave_type,access_kim_leave_type,model_kim_leave_type,,1,1,1,1
+access_kim_leave,access_kim_leave,model_kim_leave,,1,1,1,1
+access_kim_salary_component,access_kim_salary_component,model_kim_salary_component,,1,1,1,1
+access_kim_salary_template,access_kim_salary_template,model_kim_salary_template,,1,1,1,1
+access_kim_salary_template_line,access_kim_salary_template_line,model_kim_salary_template_line,,1,1,1,1
+access_kim_arrear,access_kim_arrear,model_kim_arrear,,1,1,1,1
+access_kim_payroll_record,access_kim_payroll_record,model_kim_payroll_record,,1,1,1,1

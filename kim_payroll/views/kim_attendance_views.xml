@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- Daily check-ins action linking directly to native Odoo hr.attendance -->
+    <record id="action_kim_attendance" model="ir.actions.act_window">
+        <field name="name">Daily Attendance Logs</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Track and log employee punch check-ins and check-outs using Odoo standard attendances.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Holiday Form View -->
+    <record id="view_kim_holiday_form" model="ir.ui.view">
+        <field name="name">kim.holiday.form</field>
+        <field name="model">kim.holiday</field>
+        <field name="arch" type="xml">
+            <form string="Company Holiday">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="e.g. New Year Holiday"/>
+                        <field name="date"/>
+                        <field name="holiday_type"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Holiday List View -->
+    <record id="view_kim_holiday_list" model="ir.ui.view">
+        <field name="name">kim.holiday.list</field>
+        <field name="model">kim.holiday</field>
+        <field name="arch" type="xml">
+            <list string="Holidays Calendars">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="holiday_type" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Holiday Action -->
+    <record id="action_kim_holiday" model="ir.actions.act_window">
+        <field name="name">Holidays Calendars</field>
+        <field name="res_model">kim.holiday</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set company or public holidays.
+            </p>
+        </field>
+    </record>
+    </data>
+</odoo>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- Leave Type Form View -->
+    <record id="view_kim_leave_type_form" model="ir.ui.view">
+        <field name="name">kim.leave.type.form</field>
+        <field name="model">kim.leave.type</field>
+        <field name="arch" type="xml">
+            <form string="Leave Type">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g. Casual Leave"/>
+                            <field name="code" placeholder="e.g. CL"/>
+                        </group>
+                        <group>
+                            <field name="is_paid"/>
+                            <field name="max_days_per_year"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Leave Type Tree View -->
+    <record id="view_kim_leave_type_tree" model="ir.ui.view">
+        <field name="name">kim.leave.type.tree</field>
+        <field name="model">kim.leave.type</field>
+        <field name="arch" type="xml">
+            <list string="Leave Types">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_paid"/>
+                <field name="max_days_per_year"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Leave Type Action -->
+    <record id="action_kim_leave_type" model="ir.actions.act_window">
+        <field name="name">Leave Types configurations</field>
+        <field name="res_model">kim.leave.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure leave types (e.g. CL, SL, LOP).
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Leave Request Form View -->
+    <record id="view_kim_leave_form" model="ir.ui.view">
+        <field name="name">kim.leave.form</field>
+        <field name="model">kim.leave</field>
+        <field name="arch" type="xml">
+            <form string="Leave Request">
+                <header>
+                    <button name="button_submit" string="Submit" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="button_approve" string="Approve" type="object" class="btn-success" invisible="state != 'pending'"/>
+                    <button name="button_reject" string="Reject" type="object" class="btn-danger" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Employee Particulars">
+                            <field name="employee_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                            <field name="leave_type_id" options="{'no_create': True}" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Duration">
+                            <field name="from_date" readonly="state != 'draft'"/>
+                            <field name="to_date" readonly="state != 'draft'"/>
+                            <field name="number_of_days" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Reason / Remarks">
+                        <field name="reason" readonly="state != 'draft'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Leave Request Tree View -->
+    <record id="view_kim_leave_tree" model="ir.ui.view">
+        <field name="name">kim.leave.tree</field>
+        <field name="model">kim.leave</field>
+        <field name="arch" type="xml">
+            <list string="Leave Requests" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-warning="state == 'pending'">
+                <field name="employee_id"/>
+                <field name="leave_type_id"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="number_of_days"/>
+                <field name="state" widget="badge"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Leave Request Action -->
+    <record id="action_kim_leave" model="ir.actions.act_window">
+        <field name="name">Employee Leave Requests</field>
+        <field name="res_model">kim.leave</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Submit an employee leave request.
+            </p>
+        </field>
+    </record>
+    </data>
+</odoo>
